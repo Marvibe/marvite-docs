@@ -36,7 +36,7 @@ or send a pull request. Problems with the app itself belong in the
 [app's issue tracker](https://github.com/Marvibe/marvite/issues).
 
 The website [docs.marvite.app](https://docs.marvite.app) is built from these pages with
-[VitePress](https://vitepress.dev) and updates itself when a change reaches the `main` branch. To see it on your
+[VitePress](https://vitepress.dev) and updates itself when a change reaches the `released` branch. To see it on your
 computer, install [Node.js](https://nodejs.org) 22 or newer and run `npm install`, then `npm run dev`. A new page also
 needs a line in the menu, in `.vitepress/config.mjs`.
 

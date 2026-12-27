@@ -1,0 +1,41 @@
+# Marvite documentation
+
+Marvite is a desktop editor for markdown, JSON and everyday code. It shows your project's files, the source text and a
+live preview side by side. It runs on Linux and is free software.
+
+![Marvite with the file tree on the left, markdown source in the middle and the live preview on the right](images/overview.png)
+
+## Start here
+
+- [Install Marvite](install.md)
+- [Your first ten minutes](getting-started.md)
+
+## Guides
+
+- [Projects, files and tabs](projects.md): the file tree, saving, project settings
+- [Writing markdown](writing.md): formatting, tables, images, spell check
+- [What the preview can show](preview.md): diagrams, math, task lists, links
+- [Working with JSON](json.md): tree and grid views, schemas
+- [Code, HTML and text files](code.md): formats, Prettify, encodings, line endings
+- [Finding things](search.md): in one file, in all files, by file name
+- [Exporting to HTML and PDF](export.md)
+
+## Reference
+
+- [Keyboard shortcuts](shortcuts.md)
+- [Troubleshooting](troubleshooting.md)
+- [Where Marvite keeps its data](data.md)
+
+These pages describe Marvite 0.1.0.
+
+## Improving these docs
+
+Every page is a plain markdown file, so you can edit it in Marvite: open this folder as a project. Screenshots are in
+`images/`. If something here is wrong or missing, please [open an issue](https://github.com/Marvibe/marvite-docs/issues)
+or send a pull request. Problems with the app itself belong in the
+[app's issue tracker](https://github.com/Marvibe/marvite/issues).
+
+## License
+
+Marvite and this documentation are available under the GNU General Public License, version 3 or (at your option) any
+later version. See [LICENSE](LICENSE).

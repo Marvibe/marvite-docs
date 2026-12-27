@@ -1,7 +1,12 @@
 import { defineConfig } from 'vitepress';
+import { icon } from './icons.mjs';
+import { siteMarkdown } from './markdown.mjs';
 
 const REPO = 'https://github.com/Marvibe/marvite-docs';
 const APP = 'https://github.com/Marvibe/marvite';
+
+/** A line in the menu. */
+const page = (name, text) => ({ text: `${icon(name)}${text}`, link: name === 'index' ? '/' : `/${name}` });
 
 export default defineConfig({
   lang: 'en',
@@ -16,20 +21,9 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon.png' }],
     ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
   ],
-  markdown: {
-    config(md) {
-      // Files that aren't pages of the site, such as LICENSE, are on GitHub.
-      md.core.ruler.push('repository_links', (state) => {
-        for (const block of state.tokens) {
-          for (const token of block.children || []) {
-            if (token.type === 'link_open' && token.attrGet('href') === 'LICENSE') token.attrSet('href', `${REPO}/blob/main/LICENSE`);
-          }
-        }
-      });
-      // Screenshots are wider than the text; a click shows them in full (see theme/index.js).
-      const image = md.renderer.rules.image;
-      md.renderer.rules.image = (...args) => `<button type="button" class="zoom" title="Show larger">${image(...args)}</button>`;
-    },
+  markdown: { config: (md) => siteMarkdown(md, REPO) },
+  transformPageData(data) {
+    if (data.relativePath === 'index.md') Object.assign(data.frontmatter, { pageClass: 'front', aside: false, prev: false, next: false });
   },
   themeConfig: {
     logo: { src: '/marvite.svg', alt: '' },
@@ -43,32 +37,33 @@ export default defineConfig({
       {
         text: 'Start here',
         items: [
-          { text: 'Overview', link: '/' },
-          { text: 'Install Marvite', link: '/install' },
-          { text: 'Your first ten minutes', link: '/getting-started' },
+          page('index', 'Overview'),
+          page('install', 'Install Marvite'),
+          page('getting-started', 'Your first ten minutes'),
         ],
       },
       {
         text: 'Guides',
         items: [
-          { text: 'Projects, files and tabs', link: '/projects' },
-          { text: 'Writing markdown', link: '/writing' },
-          { text: 'What the preview can show', link: '/preview' },
-          { text: 'Working with JSON', link: '/json' },
-          { text: 'Code, HTML and text files', link: '/code' },
-          { text: 'Finding things', link: '/search' },
-          { text: 'Exporting to HTML and PDF', link: '/export' },
+          page('projects', 'Projects, files and tabs'),
+          page('writing', 'Writing markdown'),
+          page('preview', 'What the preview can show'),
+          page('json', 'Working with JSON'),
+          page('code', 'Code, HTML and text files'),
+          page('search', 'Finding things'),
+          page('export', 'Exporting to HTML and PDF'),
         ],
       },
       {
         text: 'Reference',
         items: [
-          { text: 'Keyboard shortcuts', link: '/shortcuts' },
-          { text: 'Troubleshooting', link: '/troubleshooting' },
-          { text: 'Where Marvite keeps its data', link: '/data' },
+          page('shortcuts', 'Keyboard shortcuts'),
+          page('troubleshooting', 'Troubleshooting'),
+          page('data', 'Where Marvite keeps its data'),
         ],
       },
     ],
+    sidebarMenuLabel: 'All pages',
     outline: { level: [2, 3], label: 'On this page' },
     search: { provider: 'local' },
     editLink: { pattern: `${REPO}/edit/main/:path`, text: 'Improve this page on GitHub' },

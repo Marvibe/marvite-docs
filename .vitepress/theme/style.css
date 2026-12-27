@@ -60,3 +60,119 @@ code, kbd, pre { font-variant-ligatures: none; }
 .zoomed { max-width: none; max-height: none; margin: auto; padding: 0; border: 0; border-radius: 8px; overflow: hidden; cursor: zoom-out; background: none; }
 .zoomed::backdrop { background: rgba(15, 17, 20, 0.8); }
 .zoomed img { display: block; max-width: 95vw; max-height: 94vh; }
+
+/* Side navigation: the plum of the app's icon, so it stands apart from the page in both themes. */
+:root { --vp-sidebar-bg-color: #2b1c38; --vp-sidebar-width: 312px; }
+.VPSidebar, .VPNavBar.has-sidebar .title {
+  --vp-c-text-1: #f6edf3;
+  --vp-c-text-2: #dccfdd;
+  --vp-c-brand-1: #ffbd8a;
+  --vp-c-divider: #ffffff24;
+  --vp-c-gutter: #ffffff24;
+}
+.VPSidebarItem.level-0 > .item > .text { font-size: 15px; color: #ffbd8a; }
+.VPSidebarItem.level-1 > .item > .link { margin: 1px -12px; padding: 3px 12px; border-radius: 8px; }
+.VPSidebarItem.level-1 > .item > .link:hover { background: #ffffff14; }
+.VPSidebarItem.level-1 .link > .text { display: flex; align-items: center; gap: 11px; font-size: 15px; }
+.VPSidebarItem.level-1.is-active > .item > .link { background: #ff8f7d; }
+.VPSidebarItem.level-1.is-active > .item > .link > .text { color: #2b1c38 !important; font-weight: 650; }
+.icon { flex: none; width: 19px; height: 19px; }
+@media (max-width: 959px) {
+  .VPNavBar.has-sidebar .title { --vp-c-text-1: inherit; }
+  .VPLocalNav .menu { padding: 9px 14px; margin-left: 12px; border-radius: 8px; background: #2b1c38; color: #f6edf3; font-size: 14px; font-weight: 600; }
+  .VPLocalNav .container { align-items: center; padding-block: 6px; }
+}
+
+@media (min-width: 960px) { .VPNavBar.has-sidebar .title { background: var(--vp-sidebar-bg-color) !important; } }
+
+/* The sky from marvite.app: tall on the front page, a strip behind the title on the others. */
+.sky { position: relative; isolation: isolate; color: #2b1c38; --sky: linear-gradient(#ffc894, #ff9a7c 55%, #fb6c72); --sun: #fff0c4; --hills: 90px; }
+.sky.morning { --sky: linear-gradient(#ffe3b0, #ffc894 50%, #ff9a7c); --sun: #fffaf0; }
+.sky.night { color: #f6edf3; --sky: linear-gradient(#3a2450, #6d3565 60%, #b04d6d); --sun: #f3dcd9; }
+.dark .sky { color: #f6edf3; --sky: linear-gradient(#33204a, #713663 55%, #b9506b); --sun: #f7cfae; }
+.dark .sky.morning { --sky: linear-gradient(#4a2c58, #99486a 55%, #d56a6c); }
+.dark .sky.night { --sky: linear-gradient(#1d1430, #35204a 60%, #64335f); --sun: #e9dce8; }
+.sky::before {
+  content: ''; position: absolute; z-index: -1; inset: 0 -100vw;
+  background:
+    url(hills.svg) calc(100vw - 420px) 100% / 1500px var(--hills) repeat-x,
+    radial-gradient(circle at var(--sun-x) var(--sun-y), var(--sun) var(--sun-r), transparent calc(var(--sun-r) + 1px)),
+    var(--sky);
+}
+.VPContent.has-sidebar { overflow-x: clip; }
+.strip { --sun-x: calc(100vw + 660px); --sun-y: 74px; --sun-r: 38px; margin-bottom: 36px; padding: 44px 0 92px; }
+.vp-doc .strip h1 { margin: 0; font-size: 42px; line-height: 1.1; text-wrap: balance; }
+.strip + p { font-size: 19px; line-height: 1.55; }
+.VPDoc.has-sidebar { padding-top: 0 !important; }
+
+/* Front page */
+.front .VPDoc, .front .VPDoc :is(.content, .content-container) { padding: 0; }
+.front .VPDoc :is(.container, .content, .content-container) { max-width: none !important; }
+.front { --side: clamp(24px, 5vw, 64px); }
+.opening { --hills: 210px; --sun-x: 47%; --sun-y: 104px; --sun-r: 66px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: center; padding: 48px 0 52px var(--side); overflow: hidden; }
+.opening::before { inset: 0; }
+.vp-doc .opening h1 { margin: 0; font-size: clamp(36px, 3.6vw, 50px); font-weight: 750; line-height: 1.05; text-wrap: balance; }
+.opening .words { padding-bottom: 60px; }
+.opening .words p { max-width: 34em; margin: 18px 0 26px; font-size: 18px; line-height: 1.55; text-wrap: pretty; }
+.find { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 380px; min-height: 52px; padding: 0 18px; border-radius: 10px; background: #fff; color: #4d3f57; font-size: 17px; cursor: pointer; box-shadow: 0 10px 30px #2b1c3840; }
+.find:hover { color: #2b1c38; box-shadow: 0 0 0 3px #2b1c38; }
+.opening .zoom { width: 800px; margin: 0; }
+.opening .zoom img { border: 0; border-radius: 10px; box-shadow: 0 0 0 1px #2b1c3826, 0 24px 60px #2b1c3873; }
+.opening > p { margin: 0; }
+
+.front .vp-doc > div > :not(.sky) { margin-inline: var(--side); max-width: 1040px; }
+.front .vp-doc h2 { margin-top: 52px; margin-bottom: 18px; padding: 0; border: 0; font-size: 28px; }
+.front .vp-doc ul:has(.page) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 6px 28px; padding: 0; list-style: none; }
+.front .vp-doc li:has(.page) { margin: 0; }
+.vp-doc a.page { display: flex; gap: 16px; align-items: center; height: 100%; margin: 0 -12px; padding: 12px; border-radius: 12px; color: var(--vp-c-text-2); font-size: 16px; font-weight: 400; line-height: 1.45; text-decoration: none; }
+.vp-doc a.page:hover { background: var(--vp-c-bg-soft); }
+.page b { display: block; color: var(--vp-c-text-1); font-size: 18px; font-weight: 650; letter-spacing: -0.01em; }
+.page:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.page .icon { box-sizing: border-box; width: 48px; height: 48px; padding: 12px; border-radius: 12px; background: #ffe1cb; color: #8f1f49; }
+.dark .page .icon { background: #56304f; color: #ffc3a0; }
+/* The first steps are the two that most readers come for. */
+.front #start-here + ul { gap: 20px; }
+.front #start-here + ul a { margin: 0; padding: 22px 24px; background: #2b1c38; color: #dccfdd; }
+.front #start-here + ul li:last-child a { background: #ffbd8a; color: #4d3049; }
+.front #start-here + ul b { color: #fff; font-size: 21px; }
+.front #start-here + ul li:last-child b { color: #2b1c38; }
+.front #start-here + ul .icon { background: #ff8f7d; color: #2b1c38; }
+.front #start-here + ul li:last-child .icon { background: #2b1c38; color: #ffbd8a; }
+.dark .front #start-here + ul li:first-child a, .front.dark #start-here + ul li:first-child a { background: #3d2850; }
+.front .VPDocFooter { margin: 40px var(--side) 64px; max-width: 1040px; }
+
+/* Reading */
+.vp-doc h2 { margin-top: 52px; padding-top: 0; border-top: 0; font-size: 27px; }
+.vp-doc h3 { font-size: 20px; }
+.zoom img { box-shadow: 0 12px 34px #2b1c3824; }
+.keys { white-space: nowrap; }
+.keys kbd { display: inline-block; min-width: 25px; margin: 0 2px; padding: 2px 7px; border: 1px solid var(--vp-c-border); border-bottom-width: 3px; border-radius: 6px; background: var(--vp-c-bg); font: 500 13.5px/1.4 var(--vp-font-family-base); text-align: center; }
+.keys kbd:first-child { margin-left: 0; }
+.vp-doc blockquote { margin: 24px 0; padding: 16px 20px; border: 0; border-radius: 10px; background: #fff0d2; }
+.vp-doc blockquote > p { color: #2b1c38; font-size: 16px; }
+.dark .vp-doc blockquote { background: #43304a; }
+.dark .vp-doc blockquote > p { color: #f6edf3; }
+.vp-doc tr, .vp-doc tr:nth-child(2n), .vp-doc th { background: none; }
+.vp-doc :is(th, td) { border: 0; padding: 12px 16px 12px 0; vertical-align: top; }
+.vp-doc tr { border-top: 1px solid var(--vp-c-divider); }
+.vp-doc thead tr { border: 0; }
+.vp-doc th { color: var(--vp-c-text-2); }
+.vp-doc tbody tr:first-child { border-top: 2px solid var(--vp-c-text-1); }
+.vp-doc div[class*='language-'] { border-radius: 10px; }
+.pager-link { padding: 16px 20px !important; border-radius: 12px !important; }
+.pager-link .title { display: flex !important; align-items: center; gap: 10px; font-size: 16px !important; }
+.pager-link.next .title { justify-content: flex-end; }
+
+@media (min-width: 960px) {
+  .vp-doc table { display: table; width: 100%; }
+  .vp-doc td:first-child:has(.keys) { width: 300px; }
+  .VPDoc.has-aside .content-container { max-width: 740px !important; }
+  .VPDoc .aside-container { padding-top: calc(var(--vp-nav-height) + 218px) !important; }
+}
+@media (max-width: 959px) {
+  .opening { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 36px var(--side) 44px; --hills: 170px; --sun-x: calc(100% - 54px); --sun-y: 60px; --sun-r: 44px; }
+  .opening .words { padding-bottom: 32px; }
+  .opening .zoom { width: calc(100% + 2 * var(--side)); }
+  .strip { --sun-x: calc(100% - 100vw - 54px); --sun-y: 40px; --sun-r: 24px; --hills: 64px; padding: 30px 60px 70px 0; margin-bottom: 28px; }
+  .vp-doc .strip h1 { font-size: 32px; }
+}

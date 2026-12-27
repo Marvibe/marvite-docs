@@ -34,6 +34,7 @@ export default {
     document.addEventListener('click', (e) => {
       const img = e.target.closest?.('.zoom')?.querySelector('img');
       if (img) showLarge(img);
+      if (e.target.closest?.('.find')) document.querySelector('.VPNavBarSearch button')?.click();
     });
   },
 };

@@ -7,8 +7,8 @@ live preview side by side. It runs on Linux and is free software.
 
 ## Start here
 
-- [Install Marvite](install.md)
-- [Your first ten minutes](getting-started.md)
+- [Install Marvite](install.md): the .deb package or the AppImage, updates
+- [Your first ten minutes](getting-started.md): open a folder, look around, write something
 
 ## Guides
 
@@ -18,13 +18,13 @@ live preview side by side. It runs on Linux and is free software.
 - [Working with JSON](json.md): tree and grid views, schemas
 - [Code, HTML and text files](code.md): formats, Prettify, encodings, line endings
 - [Finding things](search.md): in one file, in all files, by file name
-- [Exporting to HTML and PDF](export.md)
+- [Exporting to HTML and PDF](export.md): share a document as one file
 
 ## Reference
 
-- [Keyboard shortcuts](shortcuts.md)
-- [Troubleshooting](troubleshooting.md)
-- [Where Marvite keeps its data](data.md)
+- [Keyboard shortcuts](shortcuts.md): every key, by task
+- [Troubleshooting](troubleshooting.md): when something doesn't work
+- [Where Marvite keeps its data](data.md): settings, recovered edits, how to start over
 
 These pages describe Marvite 0.1.0.
 

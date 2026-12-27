@@ -1,0 +1,62 @@
+/* The look shared with marvite.app: colors from the app's icon, Inter and JetBrains Mono. */
+@font-face { font-family: Inter; src: url(fonts/inter-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face {
+  font-family: Inter; src: url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF;
+}
+@font-face { font-family: 'JetBrains Mono'; src: url(fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2'); font-weight: 100 800; font-display: swap; }
+
+:root {
+  --vp-font-family-base: Inter, system-ui, 'Segoe UI', Cantarell, Ubuntu, sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', 'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace;
+  --vp-c-brand-1: #c2164b;
+  --vp-c-brand-2: #a51240;
+  --vp-c-brand-3: #c2164b;
+  --vp-c-brand-soft: rgba(194, 22, 75, 0.1);
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: #f7f5f7;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #f7f5f7;
+  --vp-c-divider: #e6e1e6;
+  --vp-c-gutter: #e6e1e6;
+  --vp-c-border: #cfc6cf;
+  --vp-c-text-1: #2b1c38;
+  --vp-c-text-2: #655a6c;
+  --vp-c-text-3: #756a7c;
+}
+.dark {
+  --vp-c-brand-1: #ff8f7d;
+  --vp-c-brand-2: #ffa899;
+  --vp-c-brand-3: #ff8f7d;
+  --vp-c-brand-soft: rgba(255, 143, 125, 0.15);
+  --vp-c-bg: #1b1520;
+  --vp-c-bg-alt: #251d2b;
+  --vp-c-bg-elv: #251d2b;
+  --vp-c-bg-soft: #2e2435;
+  --vp-c-divider: #3a2f42;
+  --vp-c-gutter: #3a2f42;
+  --vp-c-border: #54465e;
+  --vp-c-text-1: #f1eaf0;
+  --vp-c-text-2: #b5a8ba;
+  --vp-c-text-3: #9d90a3;
+}
+@media (min-width: 960px) { :root { --vp-nav-height: 72px; } }
+
+.VPNavBarTitle .title { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+.VPNavBarTitle .logo { height: 36px; }
+.vp-doc { font-size: 17px; }
+.vp-doc :is(h1, h2, h3) { font-weight: 700; letter-spacing: -0.025em; }
+/* Code is shown as it is typed: no joined arrows or slashes. */
+code, kbd, pre { font-variant-ligatures: none; }
+.vp-doc :not(pre) > code { color: var(--vp-c-text-1); }
+
+.site-footer { position: relative; z-index: calc(var(--vp-z-index-sidebar) + 1); padding: 28px 32px; background: #231530; color: #e9dce8; font-size: 15px; }
+.site-footer > div { display: flex; flex-wrap: wrap; gap: 8px 28px; max-width: 1376px; margin: 0 auto; }
+.site-footer p { margin-right: auto; }
+.site-footer a { text-decoration: underline; text-underline-offset: 0.18em; }
+
+.zoom { display: block; width: 100%; margin: 20px 0; cursor: zoom-in; }
+.zoom img { display: block; width: 100%; border: 1px solid var(--vp-c-divider); border-radius: 8px; }
+.zoomed { max-width: none; max-height: none; margin: auto; padding: 0; border: 0; border-radius: 8px; overflow: hidden; cursor: zoom-out; background: none; }
+.zoomed::backdrop { background: rgba(15, 17, 20, 0.8); }
+.zoomed img { display: block; max-width: 95vw; max-height: 94vh; }

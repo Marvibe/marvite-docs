@@ -11,7 +11,8 @@ The preview understands markdown as used on GitHub, plus diagrams and math.
 | Math | |
 | HTML inside markdown, without scripts and `<style>` blocks | |
 
-**Front matter** (settings between `---` lines at the very top of a file) appears as text in the preview and in exports.
+**Front matter** (settings between `---` lines at the very top of a file, such as `title: My page`) stays in the file but
+isn't shown in the preview, the outline or exports.
 
 Straight quotes, `--` and `...` become typographic “quotes”, – and … in the preview. Your source isn't changed.
 

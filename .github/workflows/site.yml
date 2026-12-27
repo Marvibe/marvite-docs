@@ -1,4 +1,4 @@
-# Checks the site on every pull request, and publishes it to docs.marvite.app when main changes.
+# Checks the site on every pull request, and publishes it to docs.marvite.app when released changes.
 name: Site
 
 on:
@@ -32,7 +32,7 @@ jobs:
 
   publish:
     needs: build
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/released'
     runs-on: ubuntu-latest
     permissions:
       pages: write
